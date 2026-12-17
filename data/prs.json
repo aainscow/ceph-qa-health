@@ -23,6 +23,12 @@
   "state": "merged",
   "title": "qa/workunits/cephadm: update test_repos master -> main"
  },
+ "61374": {
+  "base": "main",
+  "merged": "2025-02-03",
+  "state": "merged",
+  "title": "src/test: allow ENOENT if target object of tier_flush has snapshots"
+ },
  "65747": {
   "base": "main",
   "merged": "",
