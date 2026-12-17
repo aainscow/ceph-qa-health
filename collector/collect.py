@@ -7,6 +7,9 @@ import argparse, concurrent.futures, datetime, json, os, re, sys, time
 import urllib.parse, urllib.request
 import yaml
 
+sys.path.insert(0, os.path.dirname(__file__))
+import qa_trackers  # noqa: E402
+
 ARCHIVE = 'https://qa-proxy.ceph.com/teuthology/'
 UA = {'User-Agent': 'ceph-qa-health (+https://github.com/aainscow/ceph-qa-health)'}
 FINAL_AFTER_DAYS = 4
@@ -109,6 +112,7 @@ def main():
             fetched += 1
             print(f"{'small' if rec.get('small') else 'run  '} {rec['jobs_total']:4d} {run}", flush=True)
     print(f'fetched {fetched} runs')
+    qa_trackers.update(os.path.join(a.data, 'qa-trackers.json'), min(p['since'] for p in cfg['populations']))
 
 
 if __name__ == '__main__':

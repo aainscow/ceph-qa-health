@@ -48,8 +48,10 @@
 <body>
 <h1>Ceph teuthology reliability</h1>
 <div class="meta" id="meta"></div>
-<p class="note">Every job of every finished run in the population, read from the public archive at
-<a href="https://qa-proxy.ceph.com/teuthology/">qa-proxy.ceph.com</a>. Runs are integration batches, so some failures
+<p class="note">Every job of every finished official QA run, read from the public archive at
+<a href="https://qa-proxy.ceph.com/teuthology/">qa-proxy.ceph.com</a>. A run counts as official when an issue in the
+tracker's <a href="https://tracker.ceph.com/projects/ceph-qa">QA project</a> lists its branch under "QA Runs";
+runs of developers' own branches are left out. Runs are integration batches, so some failures
 come from the pull requests under test; problems that recur across many runs are the ones that hold every batch back.</p>
 <label>Population <select id="pop"></select></label>
 
@@ -177,8 +179,8 @@ function render(p) {
       <td style="white-space:nowrap">${f.last_seen || ''}</td><td>${esc(f.source)}</td></tr>`).join('');
   document.getElementById('t-sigs').innerHTML = '<tr><th>Problem</th><th class="n">Runs</th><th class="n">Jobs</th><th>First seen</th><th>Last seen</th></tr>' +
     p.signatures.map(s => `<tr><td>${esc(s.key)}</td><td class="n">${s.runs}</td><td class="n">${s.jobs}</td><td>${s.first}</td><td>${s.last}</td></tr>`).join('');
-  document.getElementById('t-runs').innerHTML = '<tr><th>Run</th><th>Date</th><th class="n">Jobs</th><th class="n">Pass</th><th class="n">Fail</th><th class="n">Dead</th><th class="n">% passing</th><th class="n">On recurring problems</th></tr>' +
-    [...p.runs].reverse().map(r => `<tr><td><a href="${esc(r.url)}">${esc(r.run)}</a></td><td>${r.date}</td><td class="n">${r.total}</td><td class="n">${r.pass}</td><td class="n">${r.fail}</td><td class="n">${r.dead}</td><td class="n">${r.pass_pct}</td><td class="n">${r.recurring}</td></tr>`).join('');
+  document.getElementById('t-runs').innerHTML = '<tr><th>Run</th><th>QA tracker</th><th>Date</th><th class="n">Jobs</th><th class="n">Pass</th><th class="n">Fail</th><th class="n">Dead</th><th class="n">% passing</th><th class="n">On recurring problems</th></tr>' +
+    [...p.runs].reverse().map(r => `<tr><td><a href="${esc(r.url)}">${esc(r.run)}</a></td><td>${tracker(r.qa_issue)}</td><td>${r.date}</td><td class="n">${r.total}</td><td class="n">${r.pass}</td><td class="n">${r.fail}</td><td class="n">${r.dead}</td><td class="n">${r.pass_pct}</td><td class="n">${r.recurring}</td></tr>`).join('');
 }
 
 fetch('data.json').then(r => r.json()).then(d => {

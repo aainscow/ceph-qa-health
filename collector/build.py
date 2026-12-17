@@ -24,10 +24,14 @@ def week(d):
     return monday.isoformat()
 
 
-def load_runs(data, pop):
+def load_runs(data, pop, qa=None):
     runs = []
     for f in glob.glob(os.path.join(data, 'runs', pop, '*.json')):
         r = json.load(open(f))
+        if qa is not None:
+            if r.get('branch') not in qa:
+                continue
+            r['qa'] = qa[r['branch']]
         if not r.get('small') and r.get('jobs'):
             for j in r['jobs']:
                 if j['status'] == 'unknown':
@@ -101,7 +105,11 @@ def main():
            'qa_triage': bool(problems), 'populations': []}
 
     for pop in cfg['populations']:
-        runs = load_runs(a.data, pop['id'])
+        qa = None
+        if pop.get('qa_tracker') == 'required':
+            qa_path = os.path.join(a.data, 'qa-trackers.json')
+            qa = json.load(open(qa_path)) if os.path.exists(qa_path) else {}
+        runs = load_runs(a.data, pop['id'], qa)
         jobs = []
         for r in runs:
             for j in r['jobs']:
@@ -149,7 +157,8 @@ def main():
                              'user': r['run'].split('-', 1)[0], 'branch': r['branch'], 'total': total,
                              'pass': passed, 'fail': c['fail'], 'dead': c['dead'], 'unknown': c['unknown'],
                              'pass_pct': round(100 * passed / total, 1) if total else None,
-                             'url': f"https://pulpito-ng.ceph.com/runs/{r['run']}"})
+                             'url': f"https://pulpito-ng.ceph.com/runs/{r['run']}",
+                             'qa_issue': (r.get('qa') or {}).get('issue')})
 
         run_date = {r['run']: r['date'] for r in run_rows}
         runs_hit = collections.defaultdict(set)
@@ -231,6 +240,7 @@ def main():
         fix_rows.sort(key=lambda r: (r['merged'] is None, r['merged'] or '', r['label']))
 
         out['populations'].append({'id': pop['id'], 'title': pop['title'], 'runs': run_rows,
+                                   'qa_only': qa is not None,
                                    'stack': stack, 'stack_keys': stack_keys + ['other'],
                                    'heat': heat, 'heat_keys': ranked[:TOP_HEAT], 'signatures': sig_rows,
                                    'fixes': fix_rows, 'labelled_jobs': sum(1 for j in jobs if j['problem']),

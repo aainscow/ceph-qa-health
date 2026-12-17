@@ -4,6 +4,10 @@ Is Ceph's teuthology testing getting more reliable or less? This repository answ
 page of charts, rebuilt every day by a GitHub Action and served by GitHub Pages. There is no
 server to run and nothing to pay for.
 
+Only official QA batches count: runs whose branch an issue in the tracker's QA project
+(https://tracker.ceph.com/projects/ceph-qa) lists in its "QA Runs" field, the rule qa_triage uses
+to find a run's QA tracker. The list is read from the tracker each day into `data/qa-trackers.json`.
+
 The page shows, for each population of runs (by default: full RADOS suite runs on main):
 
 - **Jobs passing per run**, with the median of the last 7 runs.

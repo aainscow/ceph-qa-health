@@ -2,7 +2,8 @@
 # once it has finished (its results.log exists) and kept in data/runs/<population>/.
 populations:
   - id: rados-main
-    title: RADOS suite on main, full runs
+    title: RADOS suite on main, official QA batches
+    qa_tracker: required  # only runs whose branch a QA tracker issue lists in "QA Runs"
     # <user>-<date>_<time>-rados-<ceph branch ending in main>-distro-<flavor>-<machine>
     name_regex: '^[a-z0-9_.]+-(?P<date>\d{4}-\d\d-\d\d)_\d\d:\d\d:\d\d-rados-(?P<branch>(?:.*-)?main)-distro-(?:default|debug)-[a-z0-9]+$'
     min_jobs: 250
