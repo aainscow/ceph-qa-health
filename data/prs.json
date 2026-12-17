@@ -35,17 +35,59 @@
   "state": "merged",
   "title": "qa/tasks: disable agent at end of the cephadm task"
  },
+ "67126": {
+  "base": "main",
+  "merged": "2026-03-02",
+  "state": "merged",
+  "title": "osd: handle all the updated keys in OSD::maybe_override_options_for_qos"
+ },
+ "67181": {
+  "base": "main",
+  "merged": "2026-02-04",
+  "state": "merged",
+  "title": "qa/standalone/availability.sh: retry after feature is turned on"
+ },
+ "67253": {
+  "base": "main",
+  "merged": "2026-04-13",
+  "state": "merged",
+  "title": "osd: avoid ceph_abort in build_incremental_map_msg when newest_map is misssig"
+ },
+ "67275": {
+  "base": "main",
+  "merged": "2026-03-13",
+  "state": "merged",
+  "title": "qa/standalone: fix/improve bluefs tests"
+ },
+ "67307": {
+  "base": "main",
+  "merged": "2026-02-11",
+  "state": "merged",
+  "title": " qa: fixing the qa test in mon/misc.sh after adding beacon-diff feature"
+ },
  "67728": {
   "base": "main",
   "merged": "",
   "state": "open",
   "title": "mgr/dashboard: Fix flaky teuthology test failure"
  },
+ "69192": {
+  "base": "main",
+  "merged": "2026-06-30",
+  "state": "merged",
+  "title": "cephadm: start rpcbind before NFS-Ganesha for NFSv3 TCP"
+ },
  "69214": {
   "base": "main",
   "merged": "2026-06-01",
   "state": "merged",
   "title": "qa/cephadm: query iSCSI gateway FQDN from inside the container"
+ },
+ "69668": {
+  "base": "main",
+  "merged": "2026-07-09",
+  "state": "merged",
+  "title": "crimson/osd: guard recovery clone overlap with try_lock_for_read"
  },
  "69837": {
   "base": "main",
@@ -59,6 +101,18 @@
   "state": "merged",
   "title": "qa: Skip error inject tests when external error inject is happening"
  },
+ "70481": {
+  "base": "main",
+  "merged": "2026-07-24",
+  "state": "merged",
+  "title": "src/crimson: statically link EC plugin, ISA, in crimson-osd"
+ },
+ "70648": {
+  "base": "main",
+  "merged": "2026-08-18",
+  "state": "merged",
+  "title": "crimson/osd/pg: keep pg_committed_to from going backwards"
+ },
  "71327": {
   "base": "main",
   "merged": "2026-09-22",
@@ -70,6 +124,12 @@
   "merged": "2026-09-09",
   "state": "merged",
   "title": "qa/standalone/osd: fix recovery_toofull race in osd-recovery-space.sh"
+ },
+ "71454": {
+  "base": "main",
+  "merged": "2026-09-09",
+  "state": "merged",
+  "title": "qa/suites/rados: add MDS_ALL_DOWN and MDS_UP_LESS_THAN_MAX to relevant ignorelists"
  },
  "71558": {
   "base": "main",
