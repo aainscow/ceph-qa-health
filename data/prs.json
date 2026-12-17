@@ -1,0 +1,242 @@
+{
+ "154": {
+  "base": "wip-disk-list",
+  "merged": "2013-03-27",
+  "state": "merged",
+  "title": "Fix some python issues introduced by wip-disk-list"
+ },
+ "355": {
+  "base": "master",
+  "merged": "",
+  "state": "closed",
+  "title": "Ensure existence of parent directories"
+ },
+ "372": {
+  "base": "master",
+  "merged": "2013-06-27",
+  "state": "merged",
+  "title": "mon pgmap updates"
+ },
+ "47269": {
+  "base": "main",
+  "merged": "2022-07-27",
+  "state": "merged",
+  "title": "qa/workunits/cephadm: update test_repos master -> main"
+ },
+ "65747": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "osd: Optimized EC missing list not updated on recovering shard"
+ },
+ "66613": {
+  "base": "main",
+  "merged": "2026-09-23",
+  "state": "merged",
+  "title": "qa/tasks: disable agent at end of the cephadm task"
+ },
+ "67728": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "mgr/dashboard: Fix flaky teuthology test failure"
+ },
+ "69214": {
+  "base": "main",
+  "merged": "2026-06-01",
+  "state": "merged",
+  "title": "qa/cephadm: query iSCSI gateway FQDN from inside the container"
+ },
+ "69837": {
+  "base": "main",
+  "merged": "2026-09-24",
+  "state": "merged",
+  "title": "qa/tasks/nvme_loop: fall back to sysfs-based discovery if needed"
+ },
+ "70157": {
+  "base": "main",
+  "merged": "2026-08-05",
+  "state": "merged",
+  "title": "qa: Skip error inject tests when external error inject is happening"
+ },
+ "71327": {
+  "base": "main",
+  "merged": "2026-09-22",
+  "state": "merged",
+  "title": "osd: Fix bugs with EC sync reads coroutine lifecycle "
+ },
+ "71393": {
+  "base": "main",
+  "merged": "2026-09-09",
+  "state": "merged",
+  "title": "qa/standalone/osd: fix recovery_toofull race in osd-recovery-space.sh"
+ },
+ "71558": {
+  "base": "main",
+  "merged": "2026-09-18",
+  "state": "merged",
+  "title": "qa/suites/rados/encoder: skip tests when Rocky is the distro"
+ },
+ "71606": {
+  "base": "main",
+  "merged": "2026-11-04",
+  "state": "merged",
+  "title": "qa: suppress OpenSSL valgrind leaks"
+ },
+ "71629": {
+  "base": "main",
+  "merged": "2026-09-23",
+  "state": "merged",
+  "title": "qa/standalone/mon: account for new cephx key type"
+ },
+ "71654": {
+  "base": "main",
+  "merged": "2026-09-23",
+  "state": "merged",
+  "title": "qa/tasks/rebuild_mondb: preserve client and mgr keys across rebuild"
+ },
+ "71831": {
+  "base": "main",
+  "merged": "2026-09-30",
+  "state": "merged",
+  "title": "qa/suites/orch/cephadm/osds: filter osd selection by daemon type"
+ },
+ "71833": {
+  "base": "main",
+  "merged": "2026-09-22",
+  "state": "merged",
+  "title": "qa/radosbench: keep object/block size on the populate run"
+ },
+ "71971": {
+  "base": "main",
+  "merged": "2026-09-24",
+  "state": "merged",
+  "title": "qa/nvme_loop: avoid nvme-cli host identity issues when connecting loop devices"
+ },
+ "71981": {
+  "base": "main",
+  "merged": "2026-09-30",
+  "state": "merged",
+  "title": "qa: Re-enable debug osd 20 for rados suite"
+ },
+ "72024": {
+  "base": "main",
+  "merged": "2026-10-15",
+  "state": "merged",
+  "title": "qa/suites/rados/singleton: ignore intentionally laggy PGs"
+ },
+ "72164": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "qa/workunits/cephtool: fix \"test_mon_caps\" and \"test_mon_messenger_dump\""
+ },
+ "72228": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": " osd: keep FastEC peering from resetting an acting shard without backfill"
+ },
+ "72234": {
+  "base": "main",
+  "merged": "2026-10-14",
+  "state": "merged",
+  "title": "test: Fix LibRadosIoECPP to flush write through before issuing direct reads"
+ },
+ "72389": {
+  "base": "main",
+  "merged": "2026-10-14",
+  "state": "merged",
+  "title": "qa/rados: do not set rados_osd_op_timeout in thrashing suites"
+ },
+ "72467": {
+  "base": "main",
+  "merged": "2026-11-20",
+  "state": "merged",
+  "title": "qa: Ignore slow discard operations Heath Warn for ec-esb-fio tests"
+ },
+ "72674": {
+  "base": "main",
+  "merged": "2026-11-11",
+  "state": "merged",
+  "title": "ceph-crash: fix the auth name fallback and add tests for it"
+ },
+ "72696": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "common/admin_socket: only wait for the hook being unregistered"
+ },
+ "72711": {
+  "base": "main",
+  "merged": "2026-10-27",
+  "state": "merged",
+  "title": "mon: make enable_stretch_mode idempotent"
+ },
+ "72713": {
+  "base": "main",
+  "merged": "2026-10-27",
+  "state": "merged",
+  "title": "mon: retry pings to dead peers after reconnect"
+ },
+ "72742": {
+  "base": "main",
+  "merged": "2026-12-15",
+  "state": "merged",
+  "title": "mon/MonClient: ping without a key only when cephx is not asked for"
+ },
+ "72783": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "Pool migration fix pack 1"
+ },
+ "72990": {
+  "base": "main",
+  "merged": "2026-11-11",
+  "state": "merged",
+  "title": "qa/rados: Defer pg splits in morepggrow while the cluster is degraded"
+ },
+ "73729": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "osdc/Objecter: do not keep a stale crush_location after a change"
+ },
+ "73811": {
+  "base": "main",
+  "merged": "2026-11-25",
+  "state": "merged",
+  "title": "qa/suites/rados/encoder: run old ceph-dencoder from release images"
+ },
+ "73894": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "crimson/osd: reply with an error for unsupported ops"
+ },
+ "75008": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "qa/workunits/rados: build the librados examples with the distro's g++"
+ },
+ "75009": {
+  "base": "main",
+  "merged": "2026-12-15",
+  "state": "merged",
+  "title": "qa/suites/rados/upgrade/cephx: start the release-X upgrade from v20.2.2"
+ },
+ "75012": {
+  "base": "main",
+  "merged": "2026-12-15",
+  "state": "merged",
+  "title": "osdc: send cache-mode ops to the primary without replica-read flags"
+ },
+ "75356": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "qa/crimson_osd_type: drop more crimson jobs that need classic-only features"
+ }
+}

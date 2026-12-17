@@ -1,0 +1,64 @@
+name: update
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      HAS_QA_TRIAGE: ${{ secrets.QA_TRIAGE_DEPLOY_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the qa_triage library (optional)
+        if: env.HAS_QA_TRIAGE == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: aainscow/qa-triage
+          ssh-key: ${{ secrets.QA_TRIAGE_DEPLOY_KEY }}
+          path: qa-triage
+          sparse-checkout: library
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml
+
+      - name: Fetch new runs
+        run: python collector/collect.py
+
+      - name: Build the page data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -d qa-triage/library ]; then lib="--qa-triage qa-triage/library"; fi
+          python collector/build.py $lib
+
+      - name: Commit the new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || { git commit -m "data: $(date -u +%F)"; git push; }
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

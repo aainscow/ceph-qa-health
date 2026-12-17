@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceph teuthology reliability</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<style>
+  :root {
+    --surface: #ffffff; --text: #191919; --text2: #666666; --grid: #e6e6e6; --rule: #d9d9d9;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+    --s7: #6a4ce2; --s8: #ec4647; --other: #b3b3b3; --line: #1757ac;
+    --seq0: #efefef; --seq1: #9dc8f7; --seq2: #338ced; --seq3: #1757ac; --seq4: #0e3d7e;
+    --good: #0aac23; --critical: #dc3c3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #191919; --text: #efefef; --text2: #9c9c9c; --grid: #2e2e2e; --rule: #3a3a3a;
+      --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+      --s7: #9887ef; --s8: #eb6263; --other: #6b6b6b; --line: #84b9f3;
+      --seq0: #2a2a2a; --seq1: #1757ac; --seq2: #2370cd; --seq3: #519ced; --seq4: #b6d5f8;
+    }
+  }
+  body { background: var(--surface); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+         max-width: 1180px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 36px 0 4px; }
+  p.note, .meta { color: var(--text2); margin: 4px 0 12px; }
+  .tiles { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0 8px; }
+  .tile { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; min-width: 200px; }
+  .tile .v { font-size: 28px; font-weight: 600; }
+  .tile .l { color: var(--text2); font-size: 13px; }
+  .tile .d { font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--text2); font-weight: 600; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  a { color: var(--s1); }
+  .ok { color: var(--good); font-weight: 600; white-space: nowrap; }
+  .bad { color: var(--critical); font-weight: 600; white-space: nowrap; }
+  details { margin-top: 8px; }
+  select { font: inherit; padding: 2px 6px; }
+  .chart { width: 100%; }
+</style>
+</head>
+<body>
+<h1>Ceph teuthology reliability</h1>
+<div class="meta" id="meta"></div>
+<p class="note">Every job of every finished run in the population, read from the public archive at
+<a href="https://qa-proxy.ceph.com/teuthology/">qa-proxy.ceph.com</a>. Runs are integration batches, so some failures
+come from the pull requests under test; problems that recur across many runs are the ones that hold every batch back.</p>
+<label>Population <select id="pop"></select></label>
+
+<div class="tiles" id="tiles"></div>
+
+<h2>Jobs failing on recurring problems</h2>
+<p class="note">Failed or dead jobs per run whose problem has hit at least 3 runs in the 4 weeks up to and including
+this one: the failures that make every batch red whatever is being tested. Lower is better; the line is the median of the last 7 runs.</p>
+<div id="c-rec" class="chart"></div>
+
+<h2>Jobs passing per run</h2>
+<p class="note">Each dot is a run; the line is the median of the last 7 runs.</p>
+<div id="c-pass" class="chart"></div>
+
+<h2>Which recurring problems, run by run</h2>
+<p class="note">The jobs in the first chart, split by problem: the 8 recurring problems that failed the most jobs, and
+"Other" for the rest.</p>
+<div id="c-stack" class="chart"></div>
+
+<h2>Which problems keep coming back</h2>
+<p class="note">Share of each week's runs with at least one job failing on the problem. A row that fades out to the
+right is a problem going away.</p>
+<div id="c-heat" class="chart"></div>
+
+<h2>Did the fixes work?</h2>
+<p class="note">Runs hitting the problem in the 6 weeks before the fix merged, and in runs since.</p>
+<table id="t-fixes"></table>
+
+<h2>Problems seen in the most runs</h2>
+<table id="t-sigs"></table>
+
+<details><summary>All runs</summary><table id="t-runs"></table></details>
+
+<script>
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tracker = t => t && /^\d+$/.test(String(t)) ? `<a href="https://tracker.ceph.com/issues/${t}">${t}</a>` : '';
+const prlink = p => p ? `<a href="https://github.com/ceph/ceph/pull/${p}">${p}</a>` : '';
+const pct = (a, b) => b ? `${a} of ${b} (${Math.round(100 * a / b)}%)` : 'no runs yet';
+const median = xs => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
+
+function config() {
+  return { background: css('--surface'), font: 'system-ui, sans-serif',
+    axis: { labelColor: css('--text2'), titleColor: css('--text2'), gridColor: css('--grid'), domainColor: css('--rule'),
+            tickColor: css('--rule'), labelFontSize: 11, titleFontSize: 12, titleFontWeight: 500 },
+    legend: { labelColor: css('--text'), titleColor: css('--text2'), labelFontSize: 11, labelLimit: 520, symbolType: 'square' },
+    view: { stroke: null } };
+}
+
+function tiles(p) {
+  const runs = p.runs; if (!runs.length) return '';
+  const last = runs[runs.length - 1].date;
+  const cut = d => new Date(new Date(last) - d * 864e5).toISOString().slice(0, 10);
+  const recent = runs.filter(r => r.date > cut(28)), prev = runs.filter(r => r.date > cut(56) && r.date <= cut(28));
+  const mr = median(recent.map(r => r.pass_pct)), mp = median(prev.map(r => r.pass_pct));
+  const delta = mr != null && mp != null ? (mr - mp) : null;
+  const arrow = delta == null ? '' : `${delta >= 0 ? '▲' : '▼'} ${Math.abs(delta).toFixed(1)} points vs the 4 weeks before (${mp.toFixed(1)}%)`;
+  const fixed = p.fixes.filter(f => f.merged && f.after_runs >= 2);
+  const gone = fixed.filter(f => f.after_hit === 0).length;
+  const rr = median(recent.map(r => r.recurring)), rp = median(prev.map(r => r.recurring));
+  const rd = rr != null && rp != null ? rr - rp : null;
+  const rarrow = rd == null ? '' : `${rd <= 0 ? '\u25BC' : '\u25B2'} ${Math.abs(rd)} vs the 4 weeks before (${rp})`;
+  return `<div class="tile"><div class="v">${rr ?? 'n/a'}</div>
+            <div class="l">median jobs per run failing on recurring problems, last 4 weeks</div><div class="d">${rarrow}</div></div>
+          <div class="tile"><div class="v">${mr != null ? mr.toFixed(1) + '%' : 'n/a'}</div>
+            <div class="l">median jobs passing, last 4 weeks (${recent.length} runs)</div><div class="d">${arrow}</div></div>
+          <div class="tile"><div class="v">${runs.length}</div><div class="l">runs since ${runs[0].date}</div>
+            <div class="d">${p.failed_jobs} failed or dead jobs</div></div>
+          <div class="tile"><div class="v">${gone} of ${fixed.length}</div><div class="l">merged fixes whose failure has not been seen since</div>
+            <div class="d">(fixes with at least 2 runs after the merge)</div></div>`;
+}
+
+function render(p) {
+  document.getElementById('tiles').innerHTML = tiles(p);
+  const cat = ['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'].map(css).slice(0, p.stack_keys.length - 1).concat([css('--other')]);
+  const opts = { actions: false, renderer: 'svg' };
+
+  vegaEmbed('#c-rec', { $schema: 'https://vega.github.io/schema/vega-lite/v5.json', config: config(),
+    width: 'container', height: 240, data: { values: p.runs },
+    transform: [{ window: [{ op: 'median', field: 'recurring', as: 'rolling' }], frame: [-6, 0], sort: [{ field: 'date' }] }],
+    layer: [
+      { mark: { type: 'point', filled: true, size: 70, color: css('--s2'), opacity: 0.85, stroke: css('--surface'), strokeWidth: 2 },
+        encoding: { x: { field: 'date', type: 'temporal', title: null }, y: { field: 'recurring', type: 'quantitative', title: 'jobs on recurring problems' },
+          href: { field: 'url' },
+          tooltip: [{ field: 'run', title: 'run' }, { field: 'recurring', title: 'jobs on recurring problems' }, { field: 'recurring_pct', title: '% of jobs' },
+                    { field: 'total', title: 'jobs in run' }] } },
+      { mark: { type: 'line', strokeWidth: 2, color: css('--line'), interpolate: 'monotone' },
+        encoding: { x: { field: 'date', type: 'temporal' }, y: { field: 'rolling', type: 'quantitative' } } }
+    ] }, opts);
+
+  vegaEmbed('#c-pass', { $schema: 'https://vega.github.io/schema/vega-lite/v5.json', config: config(),
+    width: 'container', height: 260, data: { values: p.runs },
+    transform: [{ window: [{ op: 'median', field: 'pass_pct', as: 'rolling' }], frame: [-6, 0], sort: [{ field: 'date' }] }],
+    layer: [
+      { mark: { type: 'point', filled: true, size: 70, color: css('--s1'), opacity: 0.85, stroke: css('--surface'), strokeWidth: 2 },
+        encoding: { x: { field: 'date', type: 'temporal', title: null }, y: { field: 'pass_pct', type: 'quantitative', title: '% of jobs passing', scale: { zero: false } },
+          href: { field: 'url' },
+          tooltip: [{ field: 'run', title: 'run' }, { field: 'pass_pct', title: '% passing' }, { field: 'total', title: 'jobs' },
+                    { field: 'fail', title: 'failed' }, { field: 'dead', title: 'dead' }] } },
+      { mark: { type: 'line', strokeWidth: 2, color: css('--line'), interpolate: 'monotone' },
+        encoding: { x: { field: 'date', type: 'temporal' }, y: { field: 'rolling', type: 'quantitative' } } }
+    ] }, opts);
+
+  vegaEmbed('#c-stack', { $schema: 'https://vega.github.io/schema/vega-lite/v5.json', config: config(),
+    width: 'container', height: 320, data: { values: p.stack },
+    mark: { type: 'bar', stroke: css('--surface'), strokeWidth: 1 },
+    encoding: { x: { field: 'run', type: 'ordinal', sort: { field: 'date' }, axis: { labels: false, ticks: false }, title: 'runs, oldest to newest' },
+      y: { aggregate: 'sum', field: 'jobs', title: 'jobs on recurring problems' },
+      color: { field: 'key', type: 'nominal', scale: { domain: p.stack_keys, range: cat }, legend: { orient: 'bottom', columns: 1, title: null } },
+      order: { field: 'key', sort: 'descending' },
+      tooltip: [{ field: 'run' }, { field: 'key', title: 'problem' }, { field: 'jobs', aggregate: 'sum', title: 'jobs' }] } }, opts);
+
+  vegaEmbed('#c-heat', { $schema: 'https://vega.github.io/schema/vega-lite/v5.json', config: config(),
+    width: 'container', height: { step: 18 }, data: { values: p.heat },
+    mark: { type: 'rect', stroke: css('--surface'), strokeWidth: 2, cornerRadius: 2 },
+    encoding: { x: { field: 'week', type: 'ordinal', title: 'week starting', axis: { labelAngle: -45 } },
+      y: { field: 'key', type: 'nominal', sort: p.heat_keys, title: null, axis: { labelLimit: 430 } },
+      color: { field: 'pct', type: 'quantitative', title: '% of runs', scale: { domain: [0, 100], range: ['--seq0','--seq1','--seq2','--seq3','--seq4'].map(css) } },
+      tooltip: [{ field: 'key', title: 'problem' }, { field: 'week' }, { field: 'hit', title: 'runs hit' }, { field: 'runs', title: 'runs that week' }, { field: 'pct', title: '%' }] } }, opts);
+
+  document.getElementById('t-fixes').innerHTML = '<tr><th>Problem</th><th>Tracker</th><th>Fix</th><th>Merged</th><th class="n">Before</th><th class="n">Since</th><th>Since the merge</th><th>Last seen</th><th>From</th></tr>' +
+    p.fixes.map(f => `<tr><td>${esc(f.label)}</td><td>${tracker(f.tracker)}</td><td>${prlink(f.pr)}</td>
+      <td style="white-space:nowrap">${f.merged || esc(f.state || '')}</td><td class="n">${pct(f.before_hit, f.before_runs)}</td><td class="n">${f.merged ? pct(f.after_hit, f.after_runs) : ''}</td>
+      <td>${f.merged && f.after_runs ? (f.after_hit ? '<span class="bad">Still seen</span>' : '<span class="ok">Not seen</span>') : ''}</td>
+      <td style="white-space:nowrap">${f.last_seen || ''}</td><td>${esc(f.source)}</td></tr>`).join('');
+  document.getElementById('t-sigs').innerHTML = '<tr><th>Problem</th><th class="n">Runs</th><th class="n">Jobs</th><th>First seen</th><th>Last seen</th></tr>' +
+    p.signatures.map(s => `<tr><td>${esc(s.key)}</td><td class="n">${s.runs}</td><td class="n">${s.jobs}</td><td>${s.first}</td><td>${s.last}</td></tr>`).join('');
+  document.getElementById('t-runs').innerHTML = '<tr><th>Run</th><th>Date</th><th class="n">Jobs</th><th class="n">Pass</th><th class="n">Fail</th><th class="n">Dead</th><th class="n">% passing</th><th class="n">On recurring problems</th></tr>' +
+    [...p.runs].reverse().map(r => `<tr><td><a href="${esc(r.url)}">${esc(r.run)}</a></td><td>${r.date}</td><td class="n">${r.total}</td><td class="n">${r.pass}</td><td class="n">${r.fail}</td><td class="n">${r.dead}</td><td class="n">${r.pass_pct}</td><td class="n">${r.recurring}</td></tr>`).join('');
+}
+
+fetch('data.json').then(r => r.json()).then(d => {
+  document.getElementById('meta').textContent = `Updated ${d.generated}` + (d.qa_triage ? ' · failures labelled with trackers by qa_triage where it has triaged them' : '');
+  const sel = document.getElementById('pop');
+  d.populations.forEach((p, i) => sel.add(new Option(p.title, i)));
+  sel.onchange = () => render(d.populations[sel.value]);
+  render(d.populations[0]);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render(d.populations[sel.value]));
+});
+</script>
+</body>
+</html>
