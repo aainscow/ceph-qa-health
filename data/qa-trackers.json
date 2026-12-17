@@ -296,7 +296,7 @@
 },
 "wip-anrao2-testing-2026-11-10-0622-tentacle": {
 "issue": 82519,
-"status": "QA Approved",
+"status": "QA Closed",
 "subject": "wip-anrao2-testing-2026-11-10-0622-tentacle"
 },
 "wip-anrao2-testing-2026-11-13-0821-main": {
@@ -486,7 +486,7 @@
 },
 "wip-anrao7-testing-2026-11-13-0757-umbrella": {
 "issue": 82522,
-"status": "QA Approved",
+"status": "QA Closed",
 "subject": "wip-anrao7-testing-2026-11-13-0757-umbrella"
 },
 "wip-anrao7-testing-2026-11-26-0636-main": {
@@ -971,7 +971,7 @@
 },
 "wip-bharath10-testing-20261201.060953-tentacle": {
 "issue": 83841,
-"status": "QA Needs Approval",
+"status": "QA Approved",
 "subject": "wip-bharath10-testing-20261201.060953-tentacle"
 },
 "wip-bharath11-testing-2026-06-12-0509": {
@@ -1446,7 +1446,7 @@
 },
 "wip-bharath31-testing-20261121.043826-tentacle": {
 "issue": 83181,
-"status": "QA Approved",
+"status": "QA Closed",
 "subject": "wip-bharath31-testing-20261114.234838-tentacle"
 },
 "wip-bharath32-testing-20261103.033843-umbrella": {
@@ -1521,7 +1521,7 @@
 },
 "wip-bharath4-testing-20261126.112938-main": {
 "issue": 82916,
-"status": "QA Needs Approval",
+"status": "QA Needs Rerun/Rebuilt",
 "subject": "wip-bharath4-testing-20261109.044544-main"
 },
 "wip-bharath5-testing-2026-06-02-1032": {
@@ -1561,7 +1561,7 @@
 },
 "wip-bharath5-testing-20261109.044959-umbrella": {
 "issue": 82917,
-"status": "QA Approved",
+"status": "QA Closed",
 "subject": "wip-bharath5-testing-20261109.044959-umbrella"
 },
 "wip-bharath6-testing-2026-06-10-0655-squid": {
@@ -1616,7 +1616,7 @@
 },
 "wip-bharath7-testing-20261109.045335-tentacle": {
 "issue": 82918,
-"status": "QA Approved",
+"status": "QA Closed",
 "subject": "wip-bharath7-testing-20261109.045335-tentacle"
 },
 "wip-bharath8-testing-2026-07-08-0700": {
@@ -1709,6 +1709,11 @@
 "status": "QA Closed",
 "subject": "main integration testing by choffman started 2026-11-05-18:49"
 },
+"wip-choffman-testing-20261217.153105-main": {
+"issue": 84590,
+"status": "QA Testing",
+"subject": "main integration testing by choffman started 2026-12-17-15:31"
+},
 "wip-dhairya-testing-20260731.202827-tentacle": {
 "issue": 78922,
 "status": "QA Closed",
@@ -1751,7 +1756,7 @@
 },
 "wip-gabrioux-testing-20261103.095921-umbrella": {
 "issue": 82604,
-"status": "QA Approved",
+"status": "QA Closed",
 "subject": "umbrella integration testing by gabrioux started 2026-11-03-09:59"
 },
 "wip-gabrioux-testing-20261103.102505-tentacle": {
@@ -2646,7 +2651,7 @@
 },
 "wip-yuri11-testing-20261217.000417-v20.2.5-tentacle": {
 "issue": 84563,
-"status": "QA Needs Approval",
+"status": "QA Approved",
 "subject": "wip-yuri11-testing-20261217.000417-v20.2.5-tentacle (wip-yuri11-testing-20261216.233305-v20.2.5-tentacle, wip-yuri11-tes"
 },
 "wip-yuri12-testing-20260629.145430-tentacle": {
@@ -2781,7 +2786,7 @@
 },
 "wip-yuri15-testing-20261204.222711-tentacle": {
 "issue": 84008,
-"status": "QA Approved",
+"status": "QA Closed",
 "subject": "wip-yuri15-testing-20261204.222711-tentacle (wip-yuri15-testing-20261204.163302-tentacle)"
 },
 "wip-yuri16-testing-20260729.235512-tentacle": {
@@ -2851,12 +2856,12 @@
 },
 "wip-yuri2-testing-20261113.215318-tentacle": {
 "issue": 83154,
-"status": "QA Approved",
+"status": "QA Closed",
 "subject": "wip-yuri2-testing-20261113.215318-tentacle"
 },
 "wip-yuri2-testing-20261208.221217-tentacle": {
 "issue": 84188,
-"status": "QA Needs Approval",
+"status": "QA Approved",
 "subject": "wip-yuri2-testing-20261208.221217-tentacle"
 },
 "wip-yuri3-testing-20260622.144259-squid": {
@@ -2928,6 +2933,11 @@
 "issue": 84561,
 "status": "QA Closed",
 "subject": "wip-yuri3-testing-20261216.194554-tentacle"
+},
+"wip-yuri3-testing-20261217.180008-tentacle": {
+"issue": 84605,
+"status": "QA Testing",
+"subject": "wip-yuri3-testing-20261217.180008-tentacle"
 },
 "wip-yuri4-testing-20260630.192104-tentacle": {
 "issue": 77838,
@@ -3081,7 +3091,7 @@
 },
 "wip-yuri6-testing-20261216.194226-umbrella": {
 "issue": 84560,
-"status": "QA Needs Approval",
+"status": "QA Approved",
 "subject": "wip-yuri6-testing-20261216.194226-umbrella"
 },
 "wip-yuri7-testing-2026-06-16-0346": {
@@ -3171,7 +3181,7 @@
 },
 "wip-yuri8-testing-20261214.150159-main": {
 "issue": 84457,
-"status": "QA Needs Approval",
+"status": "QA Approved",
 "subject": "wip-yuri8-testing-20261214.150159-main"
 },
 "wip-yuri9-testing-20260622.172413-squid": {
@@ -3229,10 +3239,10 @@
 "status": "QA Approved",
 "subject": "wip-yuri9-testing-20261208.194210-umbrella"
 },
-"wip-yuri9-testing-20261216.204111-squid": {
+"wip-yuri9-testing-20261217.210441-squid": {
 "issue": 84562,
-"status": "QA Needs Approval",
-"subject": "wip-yuri9-testing-20261216.204111-squid (wip-yuri9-testing-20261216.202425-squid)"
+"status": "QA Needs Rerun/Rebuilt",
+"subject": "wip-yuri9-testing-20261217.210441-squid (wip-yuri9-testing-20261216.204111-squid, wip-yuri9-testing-20261216.202425-squi"
 },
 "wip-yuriw-testing-20260602.202207-squid-wip-yuri2-testing-20260602.202206-squid": {
 "issue": 77087,

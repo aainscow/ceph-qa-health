@@ -29,6 +29,12 @@
   "state": "merged",
   "title": "src/test: allow ENOENT if target object of tier_flush has snapshots"
  },
+ "64122": {
+  "base": "main",
+  "merged": "2025-11-04",
+  "state": "merged",
+  "title": "msg/async/ProtocolV2: Speed up connection logic when peer restarts & Added Netsplit Grace Period"
+ },
  "65747": {
   "base": "main",
   "merged": "",
@@ -77,6 +83,12 @@
   "state": "open",
   "title": "mgr/dashboard: Fix flaky teuthology test failure"
  },
+ "68976": {
+  "base": "main",
+  "merged": "2026-05-22",
+  "state": "merged",
+  "title": "cephadm: disable UDP in samples/nfs.json for test_cephadm Ganesha"
+ },
  "69192": {
   "base": "main",
   "merged": "2026-06-30",
@@ -88,6 +100,12 @@
   "merged": "2026-06-01",
   "state": "merged",
   "title": "qa/cephadm: query iSCSI gateway FQDN from inside the container"
+ },
+ "69299": {
+  "base": "main",
+  "merged": "2026-06-12",
+  "state": "merged",
+  "title": "qa/cephadm: fix test_repos.sh for jammy nodes"
  },
  "69668": {
   "base": "main",
@@ -221,6 +239,12 @@
   "state": "merged",
   "title": "qa: Ignore slow discard operations Heath Warn for ec-esb-fio tests"
  },
+ "72502": {
+  "base": "main",
+  "merged": "2026-11-05",
+  "state": "merged",
+  "title": "qa/rados: reduce osd dispatch delay injection probability to 1%"
+ },
  "72674": {
   "base": "main",
   "merged": "2026-11-11",
@@ -304,5 +328,11 @@
   "merged": "",
   "state": "open",
   "title": "qa/crimson_osd_type: drop more crimson jobs that need classic-only features"
+ },
+ "75493": {
+  "base": "main",
+  "merged": "",
+  "state": "open",
+  "title": "osd: Pass pool fast_read to EC sync reads"
  }
 }
