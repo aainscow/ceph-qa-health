@@ -25,18 +25,34 @@ def week(d):
 
 
 def load_runs(data, pop, qa=None):
+    """The finished runs of a population, with only the jobs its include_jobs/exclude_jobs keep."""
+    include = re.compile(pop['include_jobs']) if pop.get('include_jobs') else None
+    exclude = re.compile(pop['exclude_jobs']) if pop.get('exclude_jobs') else None
     runs = []
-    for f in glob.glob(os.path.join(data, 'runs', pop, '*.json')):
+    for f in glob.glob(os.path.join(data, 'runs', pop.get('data', pop['id']), '*.json')):
         r = json.load(open(f))
         if qa is not None:
             if r.get('branch') not in qa:
                 continue
             r['qa'] = qa[r['branch']]
-        if not r.get('small') and r.get('jobs'):
-            for j in r['jobs']:
-                if j['status'] == 'unknown':
-                    j['status'] = 'dead'
-            runs.append(r)
+        if r.get('small') or not r.get('jobs'):
+            continue
+        total = max(r.get('jobs_total') or 0, len(r['jobs']))
+        if include:
+            # passed jobs the archive pruned before the run was read are not listed, so are not counted here
+            r['jobs'] = [j for j in r['jobs'] if include.search(j['desc'] or '')]
+            total = len(r['jobs'])
+        if exclude:
+            kept = [j for j in r['jobs'] if not exclude.search(j['desc'] or '')]
+            total -= len(r['jobs']) - len(kept)
+            r['jobs'] = kept
+        r['jobs_total'] = total
+        if not total:
+            continue
+        for j in r['jobs']:
+            if j['status'] == 'unknown':
+                j['status'] = 'dead'
+        runs.append(r)
     return sorted(runs, key=lambda r: r['run'].split('-', 1)[1])
 
 
@@ -109,7 +125,7 @@ def main():
         if pop.get('qa_tracker') == 'required':
             qa_path = os.path.join(a.data, 'qa-trackers.json')
             qa = json.load(open(qa_path)) if os.path.exists(qa_path) else {}
-        runs = load_runs(a.data, pop['id'], qa)
+        runs = load_runs(a.data, pop, qa)
         jobs = []
         for r in runs:
             for j in r['jobs']:
@@ -200,7 +216,7 @@ def main():
 
         # fixes: configured ones (regex) and qa_triage problems with a fix on main
         fixes = []
-        for f in cfg.get('fixes') or []:
+        for f in (cfg.get('fixes') or []) if pop.get('follow_fixes', True) else []:
             rx = re.compile(f['signature'])
             field = 'desc' if f.get('match') == 'description' else 'reason'
             hit = {j['run'] for j in jobs if rx.search(j[field] or '')}
@@ -211,7 +227,7 @@ def main():
                    if x.get('branch') == 'main']
             prs = [int(m[1]) for m in prs if m]
             hit = {j['run'] for j in jobs if j['tracker'] == pid}
-            if prs and hit:
+            if prs and hit and pop.get('follow_fixes', True):
                 fixes.append({'label': p.get('title', ''), 'tracker': pid, 'pr': prs[-1], 'hit': hit,
                               'source': 'qa_triage'})
         prinfo = pr_merged(sorted({f['pr'] for f in fixes}), os.path.join(a.data, 'prs.json'))
@@ -239,7 +255,7 @@ def main():
                     (not r['merged'] and (r['last_seen'] or '') >= recent)]
         fix_rows.sort(key=lambda r: (r['merged'] is None, r['merged'] or '', r['label']))
 
-        out['populations'].append({'id': pop['id'], 'title': pop['title'], 'runs': run_rows,
+        out['populations'].append({'id': pop['id'], 'title': pop['title'], 'note': pop.get('note', ''), 'runs': run_rows,
                                    'qa_only': qa is not None,
                                    'stack': stack, 'stack_keys': stack_keys + ['other'],
                                    'heat': heat, 'heat_keys': ranked[:TOP_HEAT], 'signatures': sig_rows,

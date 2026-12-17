@@ -83,6 +83,8 @@ def main():
     today = datetime.date.today()
     fetched = 0
     for pop in cfg['populations']:
+        if pop.get('data'):
+            continue
         rx = re.compile(pop['name_regex'])
         out = os.path.join(a.data, 'runs', pop['id'])
         os.makedirs(out, exist_ok=True)
@@ -112,7 +114,7 @@ def main():
             fetched += 1
             print(f"{'small' if rec.get('small') else 'run  '} {rec['jobs_total']:4d} {run}", flush=True)
     print(f'fetched {fetched} runs')
-    qa_trackers.update(os.path.join(a.data, 'qa-trackers.json'), min(p['since'] for p in cfg['populations']))
+    qa_trackers.update(os.path.join(a.data, 'qa-trackers.json'), min(p['since'] for p in cfg['populations'] if p.get('since')))
 
 
 if __name__ == '__main__':

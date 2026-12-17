@@ -54,6 +54,7 @@ tracker's <a href="https://tracker.ceph.com/projects/ceph-qa">QA project</a> lis
 runs of developers' own branches are left out. Runs are integration batches, so some failures
 come from the pull requests under test; problems that recur across many runs are the ones that hold every batch back.</p>
 <label>Population <select id="pop"></select></label>
+<p class="note" id="pop-note"></p>
 
 <div class="tiles" id="tiles"></div>
 
@@ -125,6 +126,7 @@ function tiles(p) {
 }
 
 function render(p) {
+  document.getElementById('pop-note').innerHTML = p.note || '';
   document.getElementById('tiles').innerHTML = tiles(p);
   const cat = ['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'].map(css).slice(0, p.stack_keys.length - 1).concat([css('--other')]);
   const opts = { actions: false, renderer: 'svg' };
