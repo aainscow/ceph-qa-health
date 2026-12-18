@@ -196,7 +196,7 @@
 },
 "wip-anrao16-testing-2026-12-17-0932-main": {
 "issue": 84571,
-"status": "QA Testing",
+"status": "QA Needs Approval",
 "subject": "wip-anrao16-testing-2026-12-17-0932-main"
 },
 "wip-anrao17-testing-2026-11-13-0743-umbrella": {
@@ -2259,6 +2259,11 @@
 "status": "QA Testing",
 "subject": "main integration testing by pdonnell started 2026-12-04-23:12"
 },
+"wip-pdonnell-testing-20261218.021553-main": {
+"issue": 84670,
+"status": "QA Testing",
+"subject": "main integration testing by pdonnell started 2026-12-18-02:16"
+},
 "wip-policy-ux": {
 "issue": 77742,
 "status": "QA Closed",
@@ -2481,7 +2486,7 @@
 },
 "wip-vshankar-testing-20261123.163507": {
 "issue": 83464,
-"status": "QA Needs Rerun/Rebuilt",
+"status": "QA Closed",
 "subject": "wip-subvolume-v3-botd integration testing by vshankar started 2026-11-23-16:36"
 },
 "wip-vshankar-testing-20261124.104347": {
