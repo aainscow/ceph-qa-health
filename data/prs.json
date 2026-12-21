@@ -23,6 +23,12 @@
   "state": "merged",
   "title": "qa/workunits/cephadm: update test_repos master -> main"
  },
+ "58566": {
+  "base": "main",
+  "merged": "2024-07-15",
+  "state": "merged",
+  "title": "qa/workunits/cephtool: add extra privileges to cephtool script"
+ },
  "61374": {
   "base": "main",
   "merged": "2025-02-03",
@@ -82,6 +88,12 @@
   "merged": "",
   "state": "open",
   "title": "mgr/dashboard: Fix flaky teuthology test failure"
+ },
+ "67953": {
+  "base": "main",
+  "merged": "2026-04-09",
+  "state": "merged",
+  "title": "qa: wipe disks in case of raw option is provided"
  },
  "68976": {
   "base": "main",
@@ -263,6 +275,12 @@
   "state": "merged",
   "title": "qa/rados: reduce osd dispatch delay injection probability to 1%"
  },
+ "72673": {
+  "base": "main",
+  "merged": "2026-11-21",
+  "state": "merged",
+  "title": "osd: Preserve op ordering when requeuing into waiting_for_coro_op"
+ },
  "72674": {
   "base": "main",
   "merged": "2026-11-11",
@@ -310,6 +328,12 @@
   "merged": "",
   "state": "open",
   "title": "osdc/Objecter: do not keep a stale crush_location after a change"
+ },
+ "73741": {
+  "base": "main",
+  "merged": "",
+  "state": "closed",
+  "title": "mon: answer a resent osd pool create once the pool exists"
  },
  "73811": {
   "base": "main",
