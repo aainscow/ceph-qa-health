@@ -89,6 +89,18 @@
   "state": "merged",
   "title": "cephadm: disable UDP in samples/nfs.json for test_cephadm Ganesha"
  },
+ "69005": {
+  "base": "main",
+  "merged": "2026-06-13",
+  "state": "merged",
+  "title": "qa: fix TEST_mon_features feature checks in mon/misc.sh"
+ },
+ "69180": {
+  "base": "main",
+  "merged": "2026-06-03",
+  "state": "merged",
+  "title": "qa/workunits/rados: fetch files via GitHub instead of git.ceph.com"
+ },
  "69192": {
   "base": "main",
   "merged": "2026-06-30",
@@ -118,6 +130,12 @@
   "merged": "2026-09-24",
   "state": "merged",
   "title": "qa/tasks/nvme_loop: fall back to sysfs-based discovery if needed"
+ },
+ "70154": {
+  "base": "main",
+  "merged": "2026-07-13",
+  "state": "merged",
+  "title": "cephadm: use release/autobuild .asc instead of .gpg for repo_gpgkey"
  },
  "70157": {
   "base": "main",
