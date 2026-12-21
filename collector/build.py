@@ -10,6 +10,7 @@ import argparse, collections, datetime, glob, json, os, re, statistics, sys, url
 import yaml
 sys.path.insert(0, os.path.dirname(__file__))
 from signature import signature
+import qa_trackers
 
 TOP_STACK = 8
 TOP_HEAT = 30
@@ -25,17 +26,27 @@ def week(d):
 
 
 def load_runs(data, pop, qa=None):
-    """The finished runs of a population, with only the jobs its include_jobs/exclude_jobs keep."""
+    """The finished runs of a population, with only the jobs its include_jobs/exclude_jobs keep.
+
+    A rerun (a later run of the same branch with under half the jobs of an earlier one, as when
+    only the failed jobs are run again) is left out: it would count the same failures twice."""
     include = re.compile(pop['include_jobs']) if pop.get('include_jobs') else None
     exclude = re.compile(pop['exclude_jobs']) if pop.get('exclude_jobs') else None
+    recs = [json.load(open(f)) for f in glob.glob(os.path.join(data, 'runs', pop.get('data', pop['id']), '*.json'))]
+    recs.sort(key=lambda r: r['run'].split('-', 1)[1])
+    biggest = {}
     runs = []
-    for f in glob.glob(os.path.join(data, 'runs', pop.get('data', pop['id']), '*.json')):
-        r = json.load(open(f))
+    for r in recs:
         if qa is not None:
             if r.get('branch') not in qa:
                 continue
             r['qa'] = qa[r['branch']]
-        if r.get('small') or not r.get('jobs'):
+        if pop.get('release') and qa_trackers.release_of(r.get('branch', ''), qa or {}) != pop['release']:
+            continue
+        size = r.get('jobs_total') or 0
+        rerun = size * 2 < biggest.get(r['branch'], 0)
+        biggest[r['branch']] = max(biggest.get(r['branch'], 0), size)
+        if rerun or r.get('small') or not r.get('jobs'):
             continue
         total = max(r.get('jobs_total') or 0, len(r['jobs']))
         if include:
@@ -53,7 +64,7 @@ def load_runs(data, pop, qa=None):
             if j['status'] == 'unknown':
                 j['status'] = 'dead'
         runs.append(r)
-    return sorted(runs, key=lambda r: r['run'].split('-', 1)[1])
+    return runs
 
 
 def load_qa_triage(lib):
@@ -123,8 +134,7 @@ def main():
     for pop in cfg['populations']:
         qa = None
         if pop.get('qa_tracker') == 'required':
-            qa_path = os.path.join(a.data, 'qa-trackers.json')
-            qa = json.load(open(qa_path)) if os.path.exists(qa_path) else {}
+            qa = qa_trackers.load(os.path.join(a.data, 'qa-trackers.json'))
         runs = load_runs(a.data, pop, qa)
         jobs = []
         for r in runs:

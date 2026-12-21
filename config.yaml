@@ -1,12 +1,14 @@
 # Which teuthology runs to follow. A run is read from https://qa-proxy.ceph.com/teuthology/
 # once it has finished (its results.log exists) and kept in data/runs/<population>/.
+# A run belongs to a population when its suite is `suite` and its branch is an official QA batch
+# (collector/qa_trackers.py) whose QA Release is `release`.
 populations:
   - id: rados-main
     title: RADOS suite on main, official QA batches
-    qa_tracker: required  # only runs whose branch a QA tracker issue lists in "QA Runs"
-    # <user>-<date>_<time>-rados-<ceph branch ending in main>-distro-<flavor>-<machine>
-    name_regex: '^[a-z0-9_.]+-(?P<date>\d{4}-\d\d-\d\d)_\d\d:\d\d:\d\d-rados-(?P<branch>(?:.*-)?main)-distro-(?:default|debug)-[a-z0-9]+$'
-    min_jobs: 250
+    suite: rados
+    release: main
+    qa_tracker: required
+    min_jobs: 100
     since: '2026-08-01'
     # Crimson OSD jobs joined the suite on 2026-12-11 (https://github.com/ceph/ceph/pull/74682);
     # they are counted in their own population below.
@@ -15,10 +17,27 @@ populations:
   - id: rados-main-crimson
     title: Crimson OSD jobs in the RADOS suite on main, official QA batches
     data: rados-main  # the same runs; the collector reads them once, for rados-main
+    release: main
     qa_tracker: required
     include_jobs: 'osd_type/crimson'
     follow_fixes: false
     note: 'Only the jobs that run crimson-osd (osd_type/crimson), which <a href="https://github.com/ceph/ceph/pull/74682">74682</a> added to the RADOS suite on 2026-12-11.'
+  - id: rados-tentacle
+    title: RADOS suite on tentacle, official QA batches
+    suite: rados
+    release: tentacle
+    qa_tracker: required
+    min_jobs: 100
+    since: '2026-08-01'
+    follow_fixes: false  # the fixes below are followed on main
+  - id: rados-umbrella
+    title: RADOS suite on umbrella, official QA batches
+    suite: rados
+    release: umbrella
+    qa_tracker: required
+    min_jobs: 100
+    since: '2026-08-01'
+    follow_fixes: false
 
 # Fixes to follow: does the failure stop once the fix merges?
 # signature: a regular expression matched against each failed job's failure reason.

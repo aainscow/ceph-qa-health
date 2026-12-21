@@ -5,10 +5,17 @@ page of charts, rebuilt every day by a GitHub Action and served by GitHub Pages.
 server to run and nothing to pay for.
 
 Only official QA batches count: runs whose branch an issue in the tracker's QA project
-(https://tracker.ceph.com/projects/ceph-qa) lists in its "QA Runs" field, the rule qa_triage uses
-to find a run's QA tracker. The list is read from the tracker each day into `data/qa-trackers.json`.
+(https://tracker.ceph.com/projects/ceph-qa) names in its "QA Runs" or "Git Branch" field, its
+subject or its description. "QA Runs" alone is not enough: when a batch is rebuilt, the field is
+overwritten with the new branch and the earlier one survives only in the subject or description.
+The issue's "QA Release" field says which release the batch tests. The list is read from the
+tracker each day into `data/qa-trackers.json`.
 
-The page shows, for each population of runs (by default: full RADOS suite runs on main):
+Runs with fewer than 100 jobs are left out, and so are reruns: a later run of the same branch
+with under half the jobs of an earlier one, as when only the failed jobs are run again.
+
+The page shows, for each population of runs (RADOS suite runs on main, with crimson-osd jobs
+apart, on tentacle and on umbrella):
 
 - **Jobs passing per run**, with the median of the last 7 runs.
 - **What fails, run by run**: failed and dead jobs split by the problems seen in the most runs.
