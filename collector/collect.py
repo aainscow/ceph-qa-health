@@ -46,7 +46,7 @@ def job_summary(run, job):
     except yaml.YAMLError:
         s = {}
     status = s.get('status') or ('pass' if s.get('success') else 'fail' if 'success' in s else 'unknown')
-    return {'id': job, 'status': status, 'desc': (s.get('description') or '')[:400],
+    return {'id': job, 'status': status, 'desc': s.get('description') or '',
             'reason': (s.get('failure_reason') or '')[:600],
             'duration': round(s.get('duration') or 0)}
 
