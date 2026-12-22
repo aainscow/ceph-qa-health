@@ -198,7 +198,7 @@
 "wip-anrao11-testing-2026-11-26-0641-main": {
 "issue": 83595,
 "release": "main",
-"status": "QA Needs Approval",
+"status": "QA Approved",
 "subject": "wip-anrao11-testing-2026-11-26-0641-main",
 "via": "QA Runs"
 },
@@ -226,7 +226,7 @@
 "wip-anrao12-testing-2026-11-26-0643-main": {
 "issue": 83596,
 "release": "main",
-"status": "QA Needs Approval",
+"status": "QA Approved",
 "subject": "wip-anrao12-testing-2026-11-26-0643-main",
 "via": "QA Runs"
 },
@@ -303,7 +303,7 @@
 "wip-anrao15-testing-2026-11-26-0648-main": {
 "issue": 83598,
 "release": "main",
-"status": "QA Needs Approval",
+"status": "QA Approved",
 "subject": "wip-anrao15-testing-2026-11-26-0648-main",
 "via": "QA Runs"
 },
