@@ -87,7 +87,7 @@
   "base": "main",
   "merged": "",
   "state": "open",
-  "title": "mgr/dashboard: Fix flaky teuthology test failure"
+  "title": "qa/mgr/dashboard: keep dashboard ports across config resets"
  },
  "67953": {
   "base": "main",
@@ -368,7 +368,7 @@
  "75356": {
   "base": "main",
   "merged": "",
-  "state": "open",
+  "state": "closed",
   "title": "qa/crimson_osd_type: drop more crimson jobs that need classic-only features"
  },
  "75493": {

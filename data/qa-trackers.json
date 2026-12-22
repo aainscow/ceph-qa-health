@@ -279,6 +279,13 @@
 "subject": "wip-anrao14-testing-2026-12-15-0727-main",
 "via": "QA Runs"
 },
+"wip-anrao14-testing-2026-12-22-1341-main": {
+"issue": 85472,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao14-testing-2026-12-22-1341-main",
+"via": "QA Runs"
+},
 "wip-anrao15-testing-2026-10-29-0454-squid": {
 "issue": 82264,
 "release": "squid",
@@ -321,6 +328,13 @@
 "subject": "wip-anrao16-testing-2026-12-17-0932-main",
 "via": "QA Runs"
 },
+"wip-anrao16-testing-2026-12-22-1344-main": {
+"issue": 85474,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao16-testing-2026-12-22-1344-main",
+"via": "QA Runs"
+},
 "wip-anrao17-testing-2026-11-13-0743-umbrella": {
 "issue": 82847,
 "release": "umbrella",
@@ -342,6 +356,13 @@
 "subject": "wip-anrao17-testing-2026-12-15-0951-main",
 "via": "QA Runs"
 },
+"wip-anrao17-testing-2026-12-22-1350-main": {
+"issue": 85475,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao17-testing-2026-12-22-1350-main",
+"via": "QA Runs"
+},
 "wip-anrao18-testing-2026-11-10-0449-squid": {
 "issue": 82848,
 "release": "squid",
@@ -359,8 +380,15 @@
 "wip-anrao18-testing-2026-12-15-0953-main": {
 "issue": 83923,
 "release": "main",
-"status": "QA Approved",
+"status": "QA Closed",
 "subject": "wip-anrao18-testing-2026-12-15-0953-main",
+"via": "QA Runs"
+},
+"wip-anrao18-testing-2026-12-22-1340-main": {
+"issue": 85471,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao18-testing-2026-12-22-1340-main",
 "via": "QA Runs"
 },
 "wip-anrao19-testing-2026-11-10-0447-tentacle": {
@@ -396,6 +424,13 @@
 "release": "main",
 "status": "QA Approved",
 "subject": "wip-anrao19-testing-2026-12-15-1135-main",
+"via": "QA Runs"
+},
+"wip-anrao19-testing-2026-12-22-1351-umbrella": {
+"issue": 85476,
+"release": "umbrella",
+"status": "QA Testing",
+"subject": "wip-anrao19-testing-2026-12-22-1351-umbrella",
 "via": "QA Runs"
 },
 "wip-anrao2-testing-2026-06-17-1332": {
@@ -4129,6 +4164,13 @@
 "subject": "main integration testing by vshankar started 2026-12-13-09:47",
 "via": "QA Runs"
 },
+"wip-vshankar-testing-20261222.043352": {
+"issue": 85445,
+"release": "main",
+"status": "QA Testing",
+"subject": "main integration testing by vshankar started 2026-12-22-04:34",
+"via": "QA Runs"
+},
 "wip-yuri-testing-20260622.143629-squid": {
 "issue": 77566,
 "release": "squid",
@@ -4650,7 +4692,7 @@
 "wip-yuri15-testing-20261218.182947-main": {
 "issue": 84804,
 "release": "main",
-"status": "QA Needs Rerun/Rebuilt",
+"status": "QA Needs Approval",
 "subject": "wip-yuri15-testing-20261218.182947-main",
 "via": "QA Runs"
 },
