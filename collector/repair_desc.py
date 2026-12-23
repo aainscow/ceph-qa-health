@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Restore job descriptions that older collector runs cut at 400 characters, from pulpito.
+"""Fill in job descriptions from pulpito: older collector runs cut them at 400 characters, and
+jobs that never wrote a summary.yaml (dead jobs) had none.
 
 usage: repair_desc.py [--data data]
 """
@@ -32,7 +33,7 @@ def descriptions(run):
 
 def repair(path):
     rec = json.load(open(path))
-    cut = [j for j in rec.get('jobs', []) if len(j.get('desc') or '') == 400]
+    cut = [j for j in rec.get('jobs', []) if len(j.get('desc') or '') in (0, 400)]
     if not cut:
         return path, 0, 0
     try:
@@ -43,7 +44,7 @@ def repair(path):
     fixed = 0
     for j in cut:
         d = full.get(str(j['id']))
-        if d and d.startswith(j['desc']):
+        if d and d.startswith(j['desc']) and d != j['desc']:
             j['desc'] = d
             fixed += 1
     json.dump(rec, open(path, 'w'), separators=(',', ':'))

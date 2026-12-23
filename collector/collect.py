@@ -40,7 +40,11 @@ def listing(url):
 def job_summary(run, job):
     text = get(f'{ARCHIVE}{urllib.parse.quote(run)}/{job}/summary.yaml')
     if text is None:
-        return {'id': job, 'status': 'unknown', 'desc': '', 'reason': ''}
+        # a dead job writes no summary.yaml; its description is in the config teuthology scheduled
+        conf = get(f'{ARCHIVE}{urllib.parse.quote(run)}/{job}/orig.config.yaml') or ''
+        m = re.search(r'^description: (.*(?:\n  .*)*)', conf, re.M)
+        desc = re.sub(r'\s*\n\s*', ' ', m[1]).strip() if m else ''
+        return {'id': job, 'status': 'unknown', 'desc': desc, 'reason': ''}
     try:
         s = yaml.safe_load(text) or {}
     except yaml.YAMLError:
