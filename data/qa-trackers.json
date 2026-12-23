@@ -139,6 +139,13 @@
 "subject": "wip-anrao1-testing-2026-11-26-0609-main",
 "via": "QA Runs"
 },
+"wip-anrao1-testing-2026-12-23-1315-tentacle": {
+"issue": 85499,
+"release": "tentacle",
+"status": "QA Testing",
+"subject": "wip-anrao1-testing-2026-12-23-1315-tentacle",
+"via": "QA Runs"
+},
 "wip-anrao10-testing-2026-10-28-0735-main": {
 "issue": 82014,
 "release": "main",
@@ -282,7 +289,7 @@
 "wip-anrao14-testing-2026-12-22-1341-main": {
 "issue": 85472,
 "release": "main",
-"status": "QA Testing",
+"status": "QA Needs Approval",
 "subject": "wip-anrao14-testing-2026-12-22-1341-main",
 "via": "QA Runs"
 },
@@ -331,7 +338,7 @@
 "wip-anrao16-testing-2026-12-22-1344-main": {
 "issue": 85474,
 "release": "main",
-"status": "QA Testing",
+"status": "QA Needs Approval",
 "subject": "wip-anrao16-testing-2026-12-22-1344-main",
 "via": "QA Runs"
 },
@@ -359,7 +366,7 @@
 "wip-anrao17-testing-2026-12-22-1350-main": {
 "issue": 85475,
 "release": "main",
-"status": "QA Testing",
+"status": "QA Needs Approval",
 "subject": "wip-anrao17-testing-2026-12-22-1350-main",
 "via": "QA Runs"
 },
@@ -387,7 +394,7 @@
 "wip-anrao18-testing-2026-12-22-1340-main": {
 "issue": 85471,
 "release": "main",
-"status": "QA Testing",
+"status": "QA Needs Approval",
 "subject": "wip-anrao18-testing-2026-12-22-1340-main",
 "via": "QA Runs"
 },
@@ -426,11 +433,11 @@
 "subject": "wip-anrao19-testing-2026-12-15-1135-main",
 "via": "QA Runs"
 },
-"wip-anrao19-testing-2026-12-22-1351-umbrella": {
+"wip-anrao19-testing-2026-12-23-1313-umbrella": {
 "issue": 85476,
 "release": "umbrella",
 "status": "QA Testing",
-"subject": "wip-anrao19-testing-2026-12-22-1351-umbrella",
+"subject": "wip-anrao19-testing-2026-12-23-1313-umbrella",
 "via": "QA Runs"
 },
 "wip-anrao2-testing-2026-06-17-1332": {
@@ -517,6 +524,13 @@
 "subject": "wip-anrao2-testing-2026-12-09-1017-main",
 "via": "QA Runs"
 },
+"wip-anrao2-testing-2026-12-23-0641-main": {
+"issue": 85500,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao2-testing-2026-12-23-0641-main",
+"via": "QA Runs"
+},
 "wip-anrao20-testing-2026-11-10-0444-tentacle": {
 "issue": 82850,
 "release": "tentacle",
@@ -601,6 +615,13 @@
 "subject": "wip-anrao3-testing-2026-11-26-1139-main",
 "via": "QA Runs"
 },
+"wip-anrao3-testing-2026-12-23-0643-main": {
+"issue": 85501,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao3-testing-2026-12-23-0643-main",
+"via": "QA Runs"
+},
 "wip-anrao4-testing-2026-06-23-1616": {
 "issue": 77624,
 "release": "main",
@@ -664,6 +685,13 @@
 "subject": "wip-anrao4-testing-2026-12-09-1019-main",
 "via": "QA Runs"
 },
+"wip-anrao4-testing-2026-12-23-0645-main": {
+"issue": 85502,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao4-testing-2026-12-23-0645-main",
+"via": "QA Runs"
+},
 "wip-anrao5-testing-2026-06-22-1213": {
 "issue": 77600,
 "release": "main",
@@ -711,6 +739,13 @@
 "release": "main",
 "status": "QA Approved",
 "subject": "wip-anrao5-testing-2026-11-26-0611-main",
+"via": "QA Runs"
+},
+"wip-anrao5-testing-2026-12-23-0646-main": {
+"issue": 85503,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao5-testing-2026-12-23-0646-main",
 "via": "QA Runs"
 },
 "wip-anrao6-testing-2026-06-22-1251-tentacle": {
@@ -797,6 +832,13 @@
 "subject": "wip-anrao6-testing-2026-11-26-0608-main",
 "via": "QA Runs"
 },
+"wip-anrao6-testing-2026-12-23-0650-main": {
+"issue": 85504,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao6-testing-2026-12-23-0650-main",
+"via": "QA Runs"
+},
 "wip-anrao7-testing-2026-06-22-1259-tentacle": {
 "issue": 77602,
 "release": "tentacle",
@@ -830,6 +872,13 @@
 "release": "main",
 "status": "QA Approved",
 "subject": "wip-anrao7-testing-2026-11-26-0636-main",
+"via": "QA Runs"
+},
+"wip-anrao7-testing-2026-12-23-0650-main": {
+"issue": 85505,
+"release": "main",
+"status": "QA Testing",
+"subject": "wip-anrao7-testing-2026-12-23-0650-main",
 "via": "QA Runs"
 },
 "wip-anrao8-testing-2026-06-22-1311-tentacle": {
@@ -4328,7 +4377,7 @@
 "wip-yuri10-testing-20261222.204434-main": {
 "issue": 85485,
 "release": "main",
-"status": "QA Testing",
+"status": "QA Approved",
 "subject": "wip-yuri10-testing-20261222.204434-main",
 "via": "QA Runs"
 },
