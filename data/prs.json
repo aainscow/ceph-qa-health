@@ -85,8 +85,8 @@
  },
  "67728": {
   "base": "main",
-  "merged": "",
-  "state": "open",
+  "merged": "2026-12-24",
+  "state": "merged",
   "title": "qa/mgr/dashboard: keep dashboard ports across config resets"
  },
  "67953": {
