@@ -4395,6 +4395,13 @@
 "subject": "wip-yuri10-testing-20261222.204434-main",
 "via": "QA Runs"
 },
+"wip-yuri10-testing-20261229.233841-tentacle": {
+"issue": 85799,
+"release": "tentacle",
+"status": "QA Approved",
+"subject": "wip-yuri10-testing-20261229.233841-tentacle",
+"via": "QA Runs"
+},
 "wip-yuri11-testing-20260622.225138-umbrella": {
 "issue": 77591,
 "release": "umbrella",
@@ -5548,6 +5555,13 @@
 "release": "main",
 "status": "QA Closed",
 "subject": "wip-yuri8-testing-20261222.203828-main",
+"via": "QA Runs"
+},
+"wip-yuri8-testing-20261229.233759-umbrella": {
+"issue": 85798,
+"release": "umbrella",
+"status": "QA Approved",
+"subject": "wip-yuri8-testing-20261229.233759-umbrella",
 "via": "QA Runs"
 },
 "wip-yuri9-testing-20260622.172413-squid": {
